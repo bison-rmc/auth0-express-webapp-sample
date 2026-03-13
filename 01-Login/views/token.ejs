@@ -1,0 +1,17 @@
+<%- include('partials/header') -%>
+
+  <h1 class="text-4xl mb-4">Welcome <%= user.name %></h1>
+  
+  <p class="py-3">
+    This is the content of <code class="bg-gray-200">req.oidc</code>.<br>
+  </p>
+  <h2>idTokenClaims</h2>
+  <pre class="block bg-gray-300 p-4 text-sm overflow-scroll"><%= idTokenClaims %></pre>
+  <h2>accessToken</h2>
+  <pre class="block bg-gray-300 p-4 text-sm overflow-scroll"><%= accessToken %></pre>
+  <h2>idToken</h2>
+  <pre class="block bg-gray-300 p-4 text-sm overflow-scroll"><%= idToken %></pre>
+  <h2>refreshToken</h2>
+  <pre class="block bg-gray-300 p-4 text-sm overflow-scroll"><%= refreshToken %></pre>
+
+<%- include('partials/footer') -%>

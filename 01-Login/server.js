@@ -19,7 +19,13 @@ app.use(express.json());
 
 const config = {
   authRequired: false,
-  auth0Logout: true
+    idpLogout: true,
+  auth0Logout: false,
+    authorizationParams: {
+        response_type: 'code',
+        scope: 'openid profile email',
+        'kc_idp_hint': 'ExternalIDP'
+    },
 };
 
 const port = process.env.PORT || 3000;
