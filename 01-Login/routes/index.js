@@ -1,30 +1,19 @@
-var router = require('express').Router();
+let router = require('express').Router();
 const { requiresAuth } = require('express-openid-connect');
 
 router.get('/', function (req, res, next) {
-    if(req.query.hasOwnProperty('silentrelogin')) {
-        res.oidc.login({
-            authorizationParams: {
-                max_age: 0,
-                redirect_uri: 'http://localhost:4200/callback',
-                kc_idp_hint: 'ExternalIDP'
-            },
-            returnTo: "/token",
-        });
-    } else {
-        res.render('index', {
-            title: 'Auth0 Webapp sample Nodejs',
-            isAuthenticated: req.oidc.isAuthenticated()
+    res.render('index', {
+        title: 'Auth0 Webapp sample Nodejs',
+        isAuthenticated: req.oidc.isAuthenticated()
 
-        });
-    }
+    });
 });
 
 router.get('/silentrelogin', function (req, res, next) {
     res.oidc.login({
         authorizationParams: {
             max_age: 0,
-            redirect_uri: 'http://localhost:4200/callback',
+            //redirect_uri: 'http://localhost:4200/callback',
             kc_idp_hint: 'ExternalIDP'
         },
         returnTo: "/token",

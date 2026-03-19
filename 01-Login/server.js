@@ -1,12 +1,12 @@
 const dotenv = require('dotenv');
 const express = require('express');
-const http = require('http');
+const http = require('node:http');
 const logger = require('morgan');
-const path = require('path');
+const path = require('node:path');
 const router = require('./routes/index');
 const { auth } = require('express-openid-connect');
 
-dotenv.load();
+dotenv.config();
 
 const app = express();
 
@@ -19,13 +19,13 @@ app.use(express.json());
 
 const config = {
   authRequired: false,
-    idpLogout: true,
+  idpLogout: true,
   auth0Logout: false,
-    authorizationParams: {
-        response_type: 'code',
-        scope: 'openid profile email',
-        'kc_idp_hint': 'ExternalIDP'
-    },
+  authorizationParams: {
+      response_type: 'code',
+      scope: 'openid profile email',
+      kc_idp_hint: 'ExternalIDP'
+  },
 };
 
 const port = process.env.PORT || 3000;
@@ -55,7 +55,7 @@ app.use(function (err, req, res, next) {
   res.status(err.status || 500);
   res.render('error', {
     message: err.message,
-    error: process.env.NODE_ENV !== 'production' ? err : {}
+    error: process.env.NODE_ENV === 'production' ? {} : err
   });
 });
 
