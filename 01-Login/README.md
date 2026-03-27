@@ -27,6 +27,18 @@ The sample app will be served at `http://localhost:4200`.
   * 01-Login/keycloakRealms/ExternalIDP.json
   * 01-Login/keycloakRealms/ProductIDP.json
 
+#### Use docker
+* Build image `docker build . -t mykeycloak -f Containerfile`
+* Run container
+  ```
+  docker run -it --rm --name mykeycloak -p 8080:8080 -p 9000:9000 \
+    -e KC_BOOTSTRAP_ADMIN_USERNAME=admin -e KC_BOOTSTRAP_ADMIN_PASSWORD=admin \
+    -v //<path>/01-Login/keycloakRealms//://opt/keycloak/data/import \
+    mykeycloak \
+    start-dev --import-realm
+  ```
+  Replace `//<path>/01-Login/keycloakRealms/` with the absolute path to the realms to import.
+
 ### Silent relogin use case
 
 * Open http://localhost:4200
